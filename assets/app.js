@@ -27,8 +27,19 @@
     config.SUPABASE_PUBLISHABLE_KEY
   );
 
-  let currentUser = null;
+    let currentUser = null;
   let currentProfile = null;
+
+  async function fetchProviderServices() {
+    const { data, error } = await db.functions.invoke("proboostph-api", {
+      body: {}
+    });
+
+    if (error) throw error;
+    return data.services;
+  }
+
+  function activatePage(pageId) {
 
   function activatePage(pageId) {
   document.querySelectorAll(".page").forEach(page => {
