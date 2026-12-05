@@ -95,8 +95,21 @@ function showDashboard() {
     showDashboard();
 
     await loadWallet();
-    await loadServices();
-    await loadOrders();
+await loadServices();
+
+try {
+  const services = await fetchProviderServices();
+  console.log("PROBOOSTPH services:", services);
+  message(
+    "dashboardMessage",
+    "PROVIDER CONNECTED! " + services.length + " services found."
+  );
+} catch (error) {
+  console.error("Provider error:", error);
+  message("dashboardMessage", "Provider test failed: " + error.message);
+}
+
+await loadOrders();
 
     if (data.role === "admin") {
       await loadAdminOverview();
