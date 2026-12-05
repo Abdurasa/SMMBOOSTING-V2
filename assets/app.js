@@ -30,17 +30,30 @@
   let currentUser = null;
   let currentProfile = null;
 
-  function showAuth() {
-    $("auth").hidden = false;
-    $("dashboard").hidden = true;
-    $("adminDashboard").hidden = true;
-  }
+  function activatePage(pageId) {
+  document.querySelectorAll(".page").forEach(page => {
+    page.classList.remove("active");
+  });
 
-  function showDashboard() {
-    $("auth").hidden = true;
-    $("dashboard").hidden = false;
-    $("adminDashboard").hidden = currentProfile?.role !== "admin";
+  const page = document.getElementById(pageId);
+  if (page) page.classList.add("active");
+}
+
+function showAuth() {
+  activatePage("auth");
+
+  const adminMenu = $("adminMenu");
+  if (adminMenu) adminMenu.hidden = true;
+}
+
+function showDashboard() {
+  activatePage("dashboard");
+
+  const adminMenu = $("adminMenu");
+  if (adminMenu) {
+    adminMenu.hidden = currentProfile?.role !== "admin";
   }
+}
 
   async function loadProfile() {
     if (!currentUser) return;
