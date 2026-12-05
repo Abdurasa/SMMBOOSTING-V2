@@ -1,0 +1,85 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080d1b">
+  <title>SMMBOOSTING V2</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+  <header class="topbar">
+    <h2>SMMBOOSTING</h2>
+    <span>V2 PANEL</span>
+  </header>
+
+  <main>
+    <section id="auth" class="panel">
+      <h1>Welcome to SMMBOOSTING</h1>
+      <p>Create an account or log in.</p>
+
+      <h2>Register</h2>
+      <input id="regUsername" placeholder="Username">
+      <input id="regEmail" type="email" placeholder="Email">
+      <input id="regPassword" type="password" placeholder="Password">
+      <button id="registerBtn">Create Account</button>
+
+      <hr>
+
+      <h2>Login</h2>
+      <input id="loginEmail" type="email" placeholder="Email">
+      <input id="loginPassword" type="password" placeholder="Password">
+      <button id="loginBtn">Login</button>
+
+      <p id="message"></p>
+    </section>
+
+    <section id="dashboard" hidden>
+      <div class="panel">
+        <h1>Hello, <span id="username">User</span>!</h1>
+        <p>Role: <b id="roleText"></b></p>
+        <p>Status: <b id="accountStatus"></b></p>
+        <h2>Wallet: <span id="balance">₱0.00</span></h2>
+        <button id="logoutBtn">Logout</button>
+      </div>
+
+      <div class="panel">
+        <h2>Services</h2>
+        <input id="serviceSearch" placeholder="Search services">
+        <div id="servicesList"></div>
+      </div>
+
+      <div class="panel">
+        <h2>My Orders</h2>
+        <div id="ordersList"></div>
+      </div>
+
+      <p id="dashboardMessage"></p>
+    </section>
+
+    <section id="adminDashboard" hidden>
+      <div class="panel">
+        <h1>Admin Dashboard</h1>
+        <p>Welcome to SMMBOOSTING Admin Control Center.</p>
+        <button id="refreshAdminBtn">Refresh Dashboard</button>
+      </div>
+
+      <div class="panel">
+        <h2>Overview</h2>
+        <p>Total Users: <b id="totalUsers">0</b></p>
+        <p>Total Orders: <b id="totalOrders">0</b></p>
+        <p>Total Services: <b id="totalServices">0</b></p>
+        <p>Total Tickets: <b id="totalTickets">0</b></p>
+      </div>
+
+      <p id="adminMessage"></p>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="assets/config.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>
