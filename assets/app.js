@@ -1,7 +1,7 @@
 
 (() => {
   "use strict";
-
+  alert("SMMBOOSTING V2 APP.JS LOADED!");
   const config = window.SMM_CONFIG;
 
   const $ = (id) => document.getElementById(id);
