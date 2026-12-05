@@ -1,0 +1,511 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#7C3AED">
+  <meta name="description" content="SMMBOOSTING V2 Social Media Marketing Panel">
+  <title>SMMBOOSTING V2</title>
+
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="assets/style.css">
+
+  <style>
+    .hero {
+      text-align: center;
+      padding: 28px 10px;
+    }
+
+    .hero .highlight {
+      color: #7C3AED;
+    }
+
+    .hero p {
+      max-width: 600px;
+      margin: auto;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .top-actions button {
+      width: auto;
+      min-width: 42px;
+    }
+
+    .secondary-btn {
+      color: #7C3AED;
+      background: white;
+      border: 1px solid #7C3AED;
+    }
+
+    .switcher {
+      position: sticky;
+      top: 65px;
+      z-index: 90;
+      display: flex;
+      gap: 8px;
+      padding: 10px;
+      background: var(--bg);
+    }
+
+    .switcher button {
+      flex: 1;
+    }
+
+    .quick-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .quick-grid button {
+      margin: 0;
+    }
+
+    .notice {
+      padding: 15px;
+      margin-bottom: 12px;
+      background: #F1EBFF;
+      border-radius: 14px;
+      color: #4C1D95;
+    }
+
+    .drawer {
+      position: fixed;
+      inset: 0 auto 0 0;
+      z-index: 200;
+      width: min(290px, 85vw);
+      padding: 20px;
+      background: var(--card);
+      box-shadow: var(--shadow);
+      overflow-y: auto;
+      transform: translateX(-110%);
+      transition: transform .25s ease;
+    }
+
+    .drawer.open {
+      transform: translateX(0);
+    }
+
+    .drawer-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 190;
+      background: rgba(0,0,0,.4);
+    }
+
+    .drawer a {
+      display: block;
+      padding: 12px;
+      margin: 5px 0;
+      color: var(--text);
+      text-decoration: none;
+      border-radius: 10px;
+    }
+
+    .drawer a:hover {
+      background: #F1EBFF;
+      color: #7C3AED;
+    }
+
+    .page { display: none; }
+    .page.active { display: block; }
+
+    .code-preview {
+      padding: 15px;
+      overflow-x: auto;
+      background: #17142A;
+      color: #C4B5FD;
+      border-radius: 12px;
+      white-space: pre-wrap;
+    }
+
+    .theme-btn {
+      border-radius: 30px;
+    }
+
+    .small-text {
+      font-size: 12px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+
+<body>
+
+<header class="topbar">
+  <button id="menuBtn" aria-label="Open menu">☰</button>
+  <h2>SMMBOOSTING V2</h2>
+
+  <div class="top-actions">
+    <button id="themeBtn" class="theme-btn" aria-label="Toggle theme">🌙</button>
+  </div>
+</header>
+
+<div class="switcher">
+  <button id="userViewBtn">User View</button>
+  <button id="adminViewBtn">Admin View</button>
+</div>
+
+<div id="drawerOverlay" class="drawer-overlay" hidden></div>
+
+<aside id="drawer" class="drawer">
+  <h2>SMMBOOSTING V2</h2>
+  <p id="drawerUsername">Guest</p>
+  <p class="small-text">🟢 Active Member</p>
+  <hr>
+
+  <nav id="userMenu">
+    <a href="#" data-page="home">🏠 Dashboard</a>
+    <a href="#" data-page="new-order">🛒 New Order</a>
+    <a href="#" data-page="add-funds">💳 Add Funds</a>
+    <a href="#" data-page="orders">📦 Orders</a>
+    <a href="#" data-page="settings">⚙️ Account Settings</a>
+    <a href="#" data-page="api">🔑 API Documentation</a>
+  </nav>
+
+  <nav id="adminMenu" hidden>
+    <a href="#" data-page="admin-home">📊 Admin Dashboard</a>
+    <a href="#" data-page="admin-users">👥 Manage Users</a>
+    <a href="#" data-page="admin-orders">📦 Manage Orders</a>
+    <a href="#" data-page="admin-services">🛠 Services</a>
+    <a href="#" data-page="admin-payments">💳 Payments</a>
+    <a href="#" data-page="admin-tickets">🎫 Support Tickets</a>
+    <a href="#" data-page="admin-settings">⚙️ System Settings</a>
+  </nav>
+
+  <hr>
+  <button id="drawerLogoutBtn">Logout</button>
+  <button id="closeMenuBtn" class="secondary-btn">Close Menu</button>
+</aside>
+
+<main>
+
+  <!-- LOGIN AND REGISTER -->
+  <section id="auth" class="page active">
+    <div class="hero">
+      <h1>Boost Your Social Media Growth <span class="highlight">Instantly</span></h1>
+      <p>The fastest, most reliable SMM panel for resellers and individuals. Automated services, 24/7 support, and unbeatable prices.</p>
+    </div>
+
+    <div class="panel">
+      <div id="loginForm">
+        <h2>Welcome Back!</h2>
+        <input id="loginEmail" type="email" placeholder="✉ Email">
+        <input id="loginPassword" type="password" placeholder="🔒 Password">
+
+        <label>
+          <input id="rememberMe" type="checkbox" style="display:inline;width:auto">
+          Remember Me
+        </label>
+
+        <button id="loginBtn">Sign In</button>
+        <button id="showRegisterBtn" class="secondary-btn">Sign Up</button>
+      </div>
+
+      <div id="registerForm" hidden>
+        <h2>Create Account</h2>
+        <input id="regUsername" placeholder="Username">
+        <input id="regEmail" type="email" placeholder="Email">
+        <input id="regPassword" type="password" placeholder="Password">
+        <button id="registerBtn">Create Account</button>
+        <button id="showLoginBtn" class="secondary-btn">Back to Login</button>
+      </div>
+
+      <p id="message"></p>
+    </div>
+  </section>
+
+  <!-- USER DASHBOARD -->
+  <section id="dashboard" class="page">
+    <div class="notice">
+      📣 <b>WELCOME TO SMMBOOSTING V2!</b>
+      <p>Welcome to your social media growth dashboard.</p>
+    </div>
+
+    <div class="notice">
+      <b>What's New <span class="badge">NEW</span></b>
+      <p>Explore the latest service updates and newly available services.</p>
+    </div>
+
+    <div class="panel">
+      <h2>Hello, <span id="username">User</span>!</h2>
+      <p>Role: <b id="roleText">user</b></p>
+      <p>Status: <b id="accountStatus">active</b></p>
+      <h2>Wallet: <span id="balance">₱0.00</span></h2>
+    </div>
+
+    <div class="stat-card">
+      <h3>USERNAME</h3>
+      <strong id="statUsername">User</strong>
+    </div>
+    <div class="stat-card">
+      <h3>MY BALANCE</h3>
+      <strong id="statBalance">₱0</strong>
+    </div>
+    <div class="stat-card">
+      <h3>TOTAL ORDERS</h3>
+      <strong id="statOrders">0</strong>
+    </div>
+    <div class="stat-card">
+      <h3>SPENT BALANCE</h3>
+      <strong>₱0</strong>
+    </div>
+
+    <div class="panel">
+      <h2>Platforms</h2>
+      <div class="quick-grid">
+        <button>Instagram</button>
+        <button>Facebook</button>
+        <button>YouTube</button>
+        <button>Twitter</button>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2>Services</h2>
+      <input id="serviceSearch" placeholder="Search services">
+      <div id="servicesList"></div>
+    </div>
+
+    <div class="panel">
+      <h2>My Orders</h2>
+      <div id="ordersList"></div>
+    </div>
+
+    <p id="dashboardMessage"></p>
+  </section>
+
+  <!-- NEW ORDER -->
+  <section id="new-order" class="page">
+    <div class="panel">
+      <h1>New Order</h1>
+      <select id="orderCategory">
+        <option value="">Select Category</option>
+      </select>
+      <select id="orderService">
+        <option value="">Select Service</option>
+      </select>
+      <div id="serviceDescription" class="notice">Select a service to see details.</div>
+      <input id="orderLink" placeholder="Post or Profile Link">
+      <input id="orderQuantity" type="number" placeholder="Quantity">
+      <p>Total: <b id="orderTotal">₱0.00</b></p>
+      <button id="submitOrderBtn">Submit Order</button>
+      <p id="orderMessage"></p>
+    </div>
+  </section>
+
+  <!-- ADD FUNDS -->
+  <section id="add-funds" class="page">
+    <div class="panel">
+      <h1>Add Funds</h1>
+      <select id="paymentMethod">
+        <option>GCash</option>
+        <option>Maya</option>
+        <option>Bank</option>
+        <option>Crypto</option>
+      </select>
+      <div class="notice">Follow the payment instructions provided by the administrator. Submit your payment reference for approval.</div>
+      <input id="fundAmount" type="number" placeholder="Amount in PHP">
+      <input id="referenceId" placeholder="Payment Reference ID">
+      <button id="payBtn">Pay / Add Funds</button>
+      <p id="fundMessage"></p>
+    </div>
+  </section>
+
+  <!-- ORDERS -->
+  <section id="orders" class="page">
+    <div class="panel">
+      <h1>My Orders</h1>
+      <div id="ordersListPage"></div>
+    </div>
+  </section>
+
+  <!-- SETTINGS -->
+  <section id="settings" class="page">
+    <div class="panel">
+      <h1>Account Settings</h1>
+      <h2>Change Password</h2>
+      <input id="currentPassword" type="password" placeholder="Current Password">
+      <input id="newPassword" type="password" placeholder="New Password">
+      <input id="confirmPassword" type="password" placeholder="Confirm Password">
+      <button id="updatePasswordBtn">Update Password</button>
+      <p id="passwordMessage"></p>
+    </div>
+
+    <div class="panel">
+      <h2>API Access</h2>
+      <input value="API key not generated" readonly>
+      <div class="notice">Never share your API key with anyone. Keep it private.</div>
+      <button disabled>Generate New API Key</button>
+    </div>
+  </section>
+
+  <!-- API DOCS -->
+  <section id="api" class="page">
+    <div class="panel">
+      <h1>API Documentation</h1>
+      <p>Get API access from the administrator.</p>
+      <div class="notice">
+        Method: POST<br>
+        URL: https://smmboostingv2.site<br>
+        Format: JSON<br>
+        Authentication: API Key
+      </div>
+      <h2>Services Example</h2>
+      <pre class="code-preview">{
+  "key": "YOUR_API_KEY",
+  "action": "services"
+}</pre>
+    </div>
+  </section>
+
+  <!-- ADMIN DASHBOARD -->
+  <section id="admin-home" class="page">
+    <div class="panel">
+      <h1>Admin Dashboard</h1>
+      <p>Welcome to SMMBOOSTING V2 Admin Control Center.</p>
+      <button id="refreshAdminBtn">Refresh Dashboard</button>
+    </div>
+
+    <div class="stat-card"><h3>Total Users</h3><strong id="totalUsers">0</strong></div>
+    <div class="stat-card"><h3>Total Orders</h3><strong id="totalOrders">0</strong></div>
+    <div class="stat-card"><h3>Total Services</h3><strong id="totalServices">0</strong></div>
+    <div class="stat-card"><h3>Total Tickets</h3><strong id="totalTickets">0</strong></div>
+    <p id="adminMessage"></p>
+  </section>
+
+  <section id="admin-users" class="page">
+    <div class="panel">
+      <h1>Manage Users</h1>
+      <p>User management will be connected after database permissions are verified.</p>
+    </div>
+  </section>
+
+  <section id="admin-orders" class="page">
+    <div class="panel">
+      <h1>Manage Orders</h1>
+      <p>Order management will be connected after secure order processing is configured.</p>
+    </div>
+  </section>
+
+  <section id="admin-services" class="page">
+    <div class="panel">
+      <h1>Manage Services</h1>
+      <p>Service management will be connected to the admin-only database functions.</p>
+    </div>
+  </section>
+
+  <section id="admin-payments" class="page">
+    <div class="panel">
+      <h1>Payment Approvals</h1>
+      <p>Payment approval will be connected to a secure wallet crediting function.</p>
+    </div>
+  </section>
+
+  <section id="admin-tickets" class="page">
+    <div class="panel">
+      <h1>Support Tickets</h1>
+      <p>Ticket management will be connected in the next development stage.</p>
+    </div>
+  </section>
+
+  <section id="admin-settings" class="page">
+    <div class="panel">
+      <h1>System Settings</h1>
+      <p>Provider API keys and payment settings must be stored securely on the backend.</p>
+    </div>
+  </section>
+
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="assets/config.js"></script>
+<script src="assets/app.js"></script>
+
+<script>
+  const drawer = document.getElementById("drawer");
+  const overlay = document.getElementById("drawerOverlay");
+
+  function openDrawer() {
+    drawer.classList.add("open");
+    overlay.hidden = false;
+  }
+
+  function closeDrawer() {
+    drawer.classList.remove("open");
+    overlay.hidden = true;
+  }
+
+  document.getElementById("menuBtn").onclick = openDrawer;
+  document.getElementById("closeMenuBtn").onclick = closeDrawer;
+  overlay.onclick = closeDrawer;
+
+  document.getElementById("themeBtn").onclick = () => {
+    document.body.classList.toggle("dark");
+    document.getElementById("themeBtn").textContent =
+      document.body.classList.contains("dark") ? "☀️" : "🌙";
+  };
+
+  function navigate(page) {
+    document.querySelectorAll(".page").forEach(section => {
+      section.classList.remove("active");
+    });
+
+    const target = document.getElementById(page);
+    if (target) target.classList.add("active");
+
+    closeDrawer();
+  }
+
+  document.querySelectorAll("[data-page]").forEach(link => {
+    link.onclick = event => {
+      event.preventDefault();
+      navigate(link.dataset.page);
+    };
+  });
+
+  document.getElementById("userViewBtn").onclick = () => {
+    document.getElementById("userMenu").hidden = false;
+    document.getElementById("adminMenu").hidden = true;
+    navigate("home");
+  };
+
+  document.getElementById("adminViewBtn").onclick = () => {
+    document.getElementById("userMenu").hidden = true;
+    document.getElementById("adminMenu").hidden = false;
+    navigate("admin-home");
+  };
+
+  document.getElementById("showRegisterBtn").onclick = () => {
+    document.getElementById("loginForm").hidden = true;
+    document.getElementById("registerForm").hidden = false;
+  };
+
+  document.getElementById("showLoginBtn").onclick = () => {
+    document.getElementById("registerForm").hidden = true;
+    document.getElementById("loginForm").hidden = false;
+  };
+
+  document.getElementById("drawerLogoutBtn").onclick = () => {
+    document.getElementById("logoutBtn")?.click();
+    navigate("auth");
+  };
+
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("./sw.js")
+        .catch(error => console.error("Service Worker:", error));
+    });
+  }
+</script>
+
+</body>
+</html>
